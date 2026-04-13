@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For My Love 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+font-family:'Poppins',sans-serif;
+background:#000;
+overflow:hidden;
+color:white;
+}
+
+.scene{
+position:absolute;
+width:100%;
+height:100%;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+transition:1s ease;
+}
+
+.hidden{opacity:0;pointer-events:none;}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:3em;
+text-shadow:0 0 20px gold;
+text-align:center;
+}
+
+p{text-align:center;max-width:80%;}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff758f,#ffd700);
+color:white;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 0 20px rgba(255,215,0,0.8);
+}
+button:hover{transform:scale(1.1);}
+
+canvas{position:absolute;top:0;left:0;}
+
+.heart{
+position:absolute;
+color:#ffd1dc;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+0%{transform:translateY(100vh);}
+100%{transform:translateY(-10vh);}
+}
+
+#player{
+position:absolute;
+bottom:20px;
+font-size:40px;
+}
+
+.sun{
+position:absolute;
+font-size:30px;
+}
+
+.panel{
+position:fixed;
+bottom:-100%;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+backdrop-filter:blur(10px);
+transition:0.6s;
+overflow:auto;
+padding:20px;
+}
+
+.panel.active{bottom:0;}
+
+.close{
+position:absolute;
+top:15px;
+right:20px;
+font-size:25px;
+cursor:pointer;
+}
+
+img{
+width:90%;
+margin:10px;
+border-radius:15px;
+}
+
+.progress{
+position:fixed;
+bottom:0;
+left:0;
+height:5px;
+background:gold;
+width:0%;
+}
+
+.confetti{
+position:absolute;
+width:10px;
+height:10px;
+background:gold;
+animation:fall 3s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10px);}
+100%{transform:translateY(100vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- AUDIO -->
+<audio id="bgMusic" loop>
+<source src="PUT_BACKGROUND_SONG.mp3">
+</audio>
+
+<audio id="clickSound">
+<source src="PUT_CLICK_SOUND.mp3">
+</audio>
+
+<audio id="successSound">
+<source src="PUT_SUCCESS_SOUND.mp3">
+</audio>
+
+<!-- SCENE 1 -->
+<div id="s1" class="scene">
+<canvas id="fw"></canvas>
+<h1>Happy Nepali New Year 2082</h1>
+<p>For the one who makes every distance feel small</p>
+<button onclick="start()">See Your Wishes Darling 💖</button>
+</div>
+
+<!-- SCENE 2 -->
+<div id="s2" class="scene hidden">
+<div id="player">❤️</div>
+<p id="score">Catch my love ☀️</p>
+</div>
+
+<!-- SCENE 3 -->
+<div id="s3" class="scene hidden">
+<h1>Secret Question 💍</h1>
+<input id="ans" placeholder="type answer">
+<button onclick="check()">Submit</button>
+<p id="res"></p>
+</div>
+
+<!-- SCENE 4 -->
+<div id="s4" class="scene hidden">
+<h1>Your Gifts 💝</h1>
+<button onclick="openPanel('msg')">Message</button>
+<button onclick="openPanel('love')">100 Things</button>
+<button onclick="openPanel('gallery')">Photos</button>
+<button onclick="openPanel('songs')">Songs</button>
+<button onclick="openPanel('scratch')">Scratch Gift 🎁</button>
+<button onclick="openPanel('proposal')">Proposal</button>
+</div>
+
+<!-- PANELS -->
+
+<div id="msg" class="panel">
+<span class="close" onclick="closePanel('msg')">❌</span>
+<p>I am always yours forever no matter what happens I will never give up on you you are my everything I love you infinitely 😘❤️</p>
+</div>
+
+<div id="love" class="panel">
+<span class="close" onclick="closePanel('love')">❌</span>
+<div id="list"></div>
+</div>
+
+<div id="gallery" class="panel">
+<span class="close" onclick="closePanel('gallery')">❌</span>
+<img src="https://picsum.photos/400?1">
+<img src="https://picsum.photos/400?2">
+<img src="https://picsum.photos/400?3">
+</div>
+
+<!-- SONGS -->
+<div id="songs" class="panel">
+<span class="close" onclick="closePanel('songs');stopMusic()">❌</span>
+<h1>For You 💖</h1>
+
+<button onclick="playSong('song1')">Play Hum 🎶</button>
+<button onclick="playSong('song2')">Play Bairan 🎧</button>
+
+<audio id="song1" loop>
+<source src="PUT_HUM_LINK.mp3">
+</audio>
+
+<audio id="song2" loop>
+<source src="PUT_BAIRAN_LINK.mp3">
+</audio>
+</div>
+
+<!-- SCRATCH -->
+<div id="scratch" class="panel">
+<span class="close" onclick="closePanel('scratch')">❌</span>
+
+<h1>Scratch Your Surprise 💖</h1>
+<p>Scratch to reveal your gift 😘</p>
+
+<div style="position:relative;width:300px;height:200px;margin:auto;">
+<div id="hiddenGift" style="
+position:absolute;width:100%;height:100%;
+display:flex;justify-content:center;align-items:center;
+flex-direction:column;background:linear-gradient(#ff758f,#ffd700);
+border-radius:15px;">
+<h2>💌 Your Gift</h2>
+<p>You are my forever and always 💖</p>
+</div>
+
+<canvas id="scratchCanvas" width="300" height="200"></canvas>
+</div>
+</div>
+
+<div id="proposal" class="panel">
+<span class="close" onclick="closePanel('proposal')">❌</span>
+<h1>💍</h1>
+<p>Will you stay with me forever and marry me ❤️</p>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="scene hidden">
+<h1>Naya Barsha ko Subhakamana Mero Maya ❤️</h1>
+<p>Happy New Year My Love 💖</p>
+<p>I will always choose you in every lifetime</p>
+</div>
+
+<script>
+
+/* START */
+function start(){
+fadeIn(bgMusic);
+next(2);
+}
+
+/* TRANSITION */
+function next(n){
+document.querySelectorAll('.scene').forEach(s=>s.classList.add('hidden'));
+document.getElementById('s'+n).classList.remove('hidden');
+progress(n*20);
+playClick();
+}
+
+/* PROGRESS */
+function progress(v){
+document.getElementById("progress").style.width=v+"%";
+}
+
+/* SOUND */
+function playClick(){
+document.getElementById("clickSound").play();
+}
+
+/* MUSIC */
+function fadeIn(audio){
+audio.volume=0;
+audio.play();
+let v=0;
+let f=setInterval(()=>{
+if(v<1){v+=0.05;audio.volume=v;} else clearInterval(f);
+},200);
+}
+
+function playSong(id){
+stopMusic();
+fadeIn(document.getElementById(id));
+}
+
+function stopMusic(){
+document.querySelectorAll("audio").forEach(a=>{
+if(a.id!=="bgMusic") a.pause();
+});
+}
+
+/* HEARTS */
+setInterval(()=>{
+let h=document.createElement("div");
+h.innerHTML="❤️";
+h.className="heart";
+h.style.left=Math.random()*100+"%";
+document.body.appendChild(h);
+setTimeout(()=>h.remove(),6000);
+},500);
+
+/* GAME */
+let player=document.getElementById("player");
+let pos=window.innerWidth/2;
+let score=0;
+
+document.addEventListener("mousemove",e=>{
+pos=e.clientX;
+player.style.left=pos+"px";
+});
+
+function drop(){
+let sun=document.createElement("div");
+sun.innerHTML="☀️";
+sun.className="sun";
+sun.style.left=Math.random()*window.innerWidth+"px";
+document.body.appendChild(sun);
+
+let fall=setInterval(()=>{
+sun.style.top=(sun.offsetTop+5)+"px";
+
+if(sun.offsetTop>window.innerHeight){
+sun.remove(); clearInterval(fall);
+}
+
+if(Math.abs(sun.offsetLeft-pos)<50 && sun.offsetTop>window.innerHeight-100){
+score++;
+sun.remove(); clearInterval(fall);
+document.getElementById("score").innerText="Love "+score;
+
+if(score>=5){
+document.getElementById("successSound").play();
+next(3);
+}
+}
+
+},30);
+}
+setInterval(drop,1200);
+
+/* ANSWER */
+function check(){
+let v=document.getElementById("ans").value.toLowerCase();
+if(v==="march 8"){
+document.getElementById("res").innerText="Yay you remembered 🥺❤️";
+document.getElementById("successSound").play();
+setTimeout(()=>next(4),1500);
+}else{
+document.getElementById("res").innerText="Oh no you did it wrong 😢";
+}
+}
+
+/* PANELS */
+function openPanel(id){document.getElementById(id).classList.add("active");}
+function closePanel(id){document.getElementById(id).classList.remove("active");}
+
+/* LOVE LIST */
+let list=document.getElementById("list");
+let i=1;
+(function add(){
+if(i<=100){
+let p=document.createElement("p");
+p.innerText=i+" I love your everything";
+list.appendChild(p);
+i++;
+setTimeout(add,30);
+}
+})();
+
+/* CONFETTI */
+function confetti(){
+for(let i=0;i<80;i++){
+let c=document.createElement("div");
+c.className="confetti";
+c.style.left=Math.random()*100+"%";
+document.body.appendChild(c);
+setTimeout(()=>c.remove(),3000);
+}
+}
+
+/* SCRATCH */
+const canvasScratch=document.getElementById("scratchCanvas");
+if(canvasScratch){
+let ctx=canvasScratch.getContext("2d");
+ctx.fillStyle="#ccc";
+ctx.fillRect(0,0,300,200);
+ctx.globalCompositeOperation="destination-out";
+
+let drawing=false;
+
+function scratch(e){
+if(!drawing)return;
+let rect=canvasScratch.getBoundingClientRect();
+let x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+let y=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+ctx.beginPath();
+ctx.arc(x,y,15,0,Math.PI*2);
+ctx.fill();
+}
+
+canvasScratch.addEventListener("mousedown",()=>drawing=true);
+canvasScratch.addEventListener("mouseup",()=>drawing=false);
+canvasScratch.addEventListener("mousemove",scratch);
+canvasScratch.addEventListener("touchstart",()=>drawing=true);
+canvasScratch.addEventListener("touchend",()=>drawing=false);
+canvasScratch.addEventListener("touchmove",scratch);
+
+setInterval(()=>{
+let pixels=ctx.getImageData(0,0,300,200).data;
+let cleared=0;
+for(let i=3;i<pixels.length;i+=4){
+if(pixels[i]===0) cleared++;
+}
+if(cleared/(300*200)*100>50){
+canvasScratch.style.display="none";
+confetti();
+}
+},1000);
+}
+
+/* FINAL */
+setTimeout(()=>{
+document.getElementById("s4").classList.add("hidden");
+document.getElementById("final").classList.remove("hidden");
+confetti();
+},45000);
+
+</script>
+
+</body>
+</html>
